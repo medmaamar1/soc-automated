@@ -266,7 +266,7 @@ def create_soc_agent():
         model=os.environ.get("AI_MODEL", "openai/gpt-oss-120b"),
         api_key=groq_api_key,
         base_url="https://api.groq.com/openai/v1",
-        max_tokens=8192,
+        max_tokens=4096,
         temperature=1,
         top_p=1,
     )
