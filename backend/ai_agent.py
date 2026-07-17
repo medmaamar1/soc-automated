@@ -258,19 +258,31 @@ def create_soc_agent():
     """Initializes and returns the LangGraph React agent with memory and all tools."""
     from langgraph.checkpoint.memory import MemorySaver
 
+    mistral_api_key = os.environ.get("MISTRAL_API_KEY")
     groq_api_key = os.environ.get("GROQ_API_KEY")
-    if not groq_api_key:
-        raise ValueError("GROQ_API_KEY environment variable is required")
 
-    llm = ChatOpenAI(
-        model=os.environ.get("AI_MODEL", "openai/gpt-oss-120b"),
-        api_key=groq_api_key,
-        base_url="https://api.groq.com/openai/v1",
-        max_tokens=4096,
-        temperature=1,
-        top_p=1,
-    )
-    log.info("Using Groq LLM: %s", os.environ.get("AI_MODEL", "openai/gpt-oss-120b"))
+    if mistral_api_key:
+        llm = ChatOpenAI(
+            model=os.environ.get("AI_MODEL", "mistral-large-latest"),
+            api_key=mistral_api_key,
+            base_url="https://api.mistral.ai/v1",
+            max_tokens=4096,
+            temperature=1,
+            top_p=1,
+        )
+        log.info("Using Mistral LLM: %s", os.environ.get("AI_MODEL", "mistral-large-latest"))
+    elif groq_api_key:
+        llm = ChatOpenAI(
+            model=os.environ.get("AI_MODEL", "openai/gpt-oss-120b"),
+            api_key=groq_api_key,
+            base_url="https://api.groq.com/openai/v1",
+            max_tokens=4096,
+            temperature=1,
+            top_p=1,
+        )
+        log.info("Using Groq LLM: %s", os.environ.get("AI_MODEL", "openai/gpt-oss-120b"))
+    else:
+        raise ValueError("Either MISTRAL_API_KEY or GROQ_API_KEY environment variable is required")
 
     tools = [
         # Read tools
