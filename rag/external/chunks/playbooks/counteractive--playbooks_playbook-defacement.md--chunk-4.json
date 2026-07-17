@@ -1,0 +1,9 @@
+{
+  "source": "counteractive",
+  "file": "playbooks/playbook-defacement.md",
+  "title": "playbook-defacement.md",
+  "chunk_id": 4,
+  "content": "When did it first occur, and how often since? 1. What data do you typically access? 1. Who else have you contacted about this incident, and what did you tell them? 1. Ask follow-up questions as necessary. You are an incident responder, we are counting on you. 1. Get detailed contact information from the user (home, office, mobile), if applicable. 1. Record all information in the ticket, including hand-written and voice notes. 1. Quarantine affected users and systems. TODO: Customize containment steps, automate as much as possible 1. Contact the security team and stand by to participate in the response as directed: investigation, remediation, communication, and recovery. Additional Information 1. <a name=\"defacement-playbook-ref-1\"></a>A helpful and detailed paper on defacement detection 2. <a name=\"defacement-playbook-ref-2\"></a>10 tools for better website monitoring and security 3. <a name=\"defacement-playbook-ref-3\"></a>2019 Website Threat Research Report with helpful statistics 4. <a name=\"defacement-playbook-ref-4\"></a>Article including DIYs and Best practices to prevent website defacement",
+  "content_hash": "50fa0ca3e15ca774d9cabbfe4497d5d144a45374ddfa2add5c4f1298b70f3803",
+  "last_updated": "2026-02-27T11:16:09.722698Z"
+}

@@ -1,0 +1,5 @@
+requests
+sentence-transformers>=2.2.2
+pymilvus>=2.2.0
+torch==2.4.1
+numpy<2

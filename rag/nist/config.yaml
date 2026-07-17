@@ -1,0 +1,9 @@
+# Configuration for NIST SP 800-61 ingestion
+source_url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf"
+default_output: "data/NIST_SP_800-61r2.pdf"
+milvus:
+  host: "127.0.0.1"
+  port: 19530
+  collection: "nist_ir"
+chunk_size_words: 300
+chunk_overlap_words: 50

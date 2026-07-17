@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  milvus:
+    image: milvusdb/milvus:v2.3.9
+    container_name: milvus
+    ports:
+      - "19531:19531"
+      - "19121:19121"
+    environment:
+      - ETCD_USE_EMBEDDED=true
+      - ETCD_ENDPOINTS=''
+      - MINIO_ADDRESS=minio:9000
+      - MINIO_ACCESS_KEY_ID=minioadmin
+      - MINIO_SECRET_ACCESS_KEY=minioadmin
+      - TZ=UTC
+    restart: unless-stopped

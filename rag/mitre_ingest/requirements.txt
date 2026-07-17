@@ -1,0 +1,12 @@
+mitreattack-python
+stix2
+pyyaml
+requests
+sentence-transformers>=2.2.2
+pymilvus>=2.2.0
+# Use the CPU-only PyTorch wheel (avoids large CUDA packages)
+--find-links https://download.pytorch.org/whl/cpu/torch_stable.html
+# Use a release-compatible torch version (CPU wheel will be selected)
+torch==2.4.1
+# Use a NumPy < 2 to avoid ABI issues with some binary extensions
+numpy<2

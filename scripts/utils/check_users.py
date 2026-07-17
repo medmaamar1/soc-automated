@@ -1,0 +1,7 @@
+import sqlite3
+conn = sqlite3.connect('/var/ossec/api/configuration/security/rbac.db')
+cursor = conn.cursor()
+cursor.execute('SELECT * FROM user')
+for row in cursor.fetchall():
+    print(row)
+conn.close()

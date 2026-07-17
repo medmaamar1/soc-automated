@@ -1,0 +1,21 @@
+# Configuration for playbook ingestion
+source_repos:
+  - name: IRM
+    url: "https://github.com/certsocietegenerale/IRM/archive/refs/heads/main.zip"
+  - name: counteractive
+    url: "https://github.com/counteractive/incident-response-plan-template/archive/refs/heads/master.zip"
+
+# Where to write downloaded/extracted repositories and generated chunks
+raw_outdir: "external"
+chunks_outdir: "external/chunks/playbooks"
+
+# Embedding model and Milvus connection defaults
+default_model: "all-MiniLM-L6-v2"
+milvus:
+  host: "127.0.0.1"
+  port: 19530
+  collection: "playbooks"
+
+# Chunking / ingest options
+dedupe: true
+batch_size: 32

@@ -1,0 +1,4 @@
+# Configuration for mitre_ingest
+source_url: "https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json"
+default_output: "data/enterprise-attack.json"
+techniques_outdir: "data/techniques"

@@ -1,0 +1,9 @@
+Timestamp: 20260302T151054Z
+Input files: ['C:\\Users\\Bvmt2025\\Desktop\\tools\\Soc Automated\\rag\\nvd\\data\\nvdcve-2026trans.xml.gz']
+Total items scanned: 2350
+Parsed items (unique): 2350
+Deduplicated/skipped: 0
+Missing CVE IDs: 0
+Missing descriptions: 2350
+Date parse failures: 0
+Cleaned output: C:\Users\Bvmt2025\Desktop\tools\Soc Automated\rag\external\cleaned\nvd_cleaned_20260302T151054Z.jsonl

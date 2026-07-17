@@ -1,0 +1,9 @@
+{
+  "source": "IRM",
+  "file": "README.md",
+  "title": "README.md",
+  "chunk_id": 0,
+  "content": "!CERT Societe Generale Logo IRM-2022 (Incident Response Methodologies 2022) ===================================== CERT Societe Generale with the collaboration of CERT aDvens provides easy to use operational incident best practices. These cheat sheets are dedicated to incident handling and cover multiple fields in which a CERT team can be involved. One IRM exists for each security incident we're used to dealing with. CERT Societe Generale would like to thank SANS and Lenny Zeltser who have been a major source of inspiration for some IRMs. We also would like to thank CERT aDvens for the collaborative work and the French translation. Feel free to contact us if you identify a bug or an error in these IRMs. This work is licensed under a Creative Commons Attribution 3.0 Unported License. !Creative Commons Attribution 3.0 Unported License",
+  "content_hash": "f08efc41318152f5bf7316db0daad86a00c990ef5011355658e4766acea871da",
+  "last_updated": "2026-02-27T11:16:09.514169Z"
+}

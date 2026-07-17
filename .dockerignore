@@ -1,0 +1,17 @@
+# Exclude large or unnecessary files from docker build context
+raw_data/
+anomaly_detection_model/data/
+anomaly_detection_model/**/logs/
+frontend/node_modules/
+**/.venv
+**/venv
+**/__pycache__/
+*.pyc
+.git
+.gitignore
+rag/mitre_ingest/data/
+backend/.venv
+node_modules/
+dist/
+build/
+*.sqlite

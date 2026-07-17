@@ -1,0 +1,54 @@
+# Milvus standalone config - force embedded etcd
+etcd:
+  useEmbed: true
+  endpoints: []
+  
+minio:
+  address: minio:9000
+  port: 9000
+  accessKeyID: minioadmin
+  secretAccessKey: minioadmin
+
+common:
+  security:
+    tlsMode: 0
+
+queryCoord:
+  etcd:
+    useEmbed: true
+    endpoints: []
+  
+rootCoord:
+  etcd:
+    useEmbed: true
+    endpoints: []
+  
+dataCoord:
+  etcd:
+    useEmbed: true
+    endpoints: []
+  
+indexCoord:
+  etcd:
+    useEmbed: true
+    endpoints: []
+  
+proxy:
+  etcd:
+    useEmbed: true
+    endpoints: []
+  
+queryNode:
+  etcd:
+    useEmbed: true
+    endpoints: []
+  
+dataNode:
+  etcd:
+    useEmbed: true"
+    endpoints: []
+  
+indexNode:
+  etcd:
+    useEmbed: true"
+    endpoints: []

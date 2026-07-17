@@ -1,0 +1,9 @@
+{
+  "source": "counteractive",
+  "file": "during.md",
+  "title": "during.md",
+  "chunk_id": 10,
+  "content": "{{INSURANCEVENDOR}} for help with cyber insurance. Share Intelligence Share IOCs with Infragard if applicable. Share IOCs with your servicing ISAC through {{ISACCONTACT}}, if applicable. Recover TODO: Customize recovery steps. TODO: Specify tools and procedures for each step, below. Recovery is typically governed by business units and system owners. Take recovery actions only in collaboration with relevant stakeholders. 1. Launch business continuity/disaster recovery plan(s): e.g., consider migration to alternate operating locations, fail-over sites, backup systems. 1. Integrate security actions with organizational recovery efforts.",
+  "content_hash": "11b1928fe49f54fac45326db62b545f533bccdf249225b96c12eb97e52baf398",
+  "last_updated": "2026-02-27T11:16:09.609277Z"
+}

@@ -1,0 +1,9 @@
+{
+  "source": "counteractive",
+  "file": "playbooks/playbook-ransomware.md",
+  "title": "playbook-ransomware.md",
+  "chunk_id": 4,
+  "content": "databases, software, etc.) 1. What users and accounts are involved? (active directory, SaaS, SSO, service accounts, etc.) 1. What data do the involved users typically access? 1. Who else have you contacted about this incident, and what did you tell them? 1. Ask follow-up questions as necessary. You are an incident responder, we are counting on you. 1. Get detailed contact information from the user (home, office, mobile), if applicable 1. Record all information in the ticket, including hand-written and voice notes 1. Quarantine affected users and systems TODO: Customize containment steps, automate as much as possible 1. Contact the security team and stand by to participate in the response as directed: investigation, remediation, communication, and recovery Additional Information 1. <a name=\"ransomware-playbook-ref-1\"></a>\"Ransomware Identification for the Judicious Analyst\", Hahn (12 Jun 2019) 1. <a name=\"ransomware-playbook-ref-2\"></a>No More Ransom! Project, including their Crypto Sheriff service and their Q&A 1. <a name=\"ransomware-playbook-ref-3\"></a>ID Ransomware service 1. <a name=\"ransomware-playbook-ref-4\"></a>MITRE ATT&CK Matrix, including the Initial Access and Impact tactics",
+  "content_hash": "95977f45fdb68e8ab12d6b1060e8d762757bd38b82e47215e3085747f452795f",
+  "last_updated": "2026-02-27T11:16:09.760482Z"
+}

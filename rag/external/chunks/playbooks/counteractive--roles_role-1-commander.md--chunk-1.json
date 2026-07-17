@@ -1,0 +1,9 @@
+{
+  "source": "counteractive",
+  "file": "roles/role-1-commander.md",
+  "title": "role-1-commander.md",
+  "chunk_id": 1,
+  "content": "and accuracy is more important than brevity. Training Read the incident response plan, including all roles and playbooks. Participate in an incident response exercise. Shadow a current incident commander without actively participating, keeping your questions until the end. Reverse shadow a current incident commander. Respond to incidents with the current IC there to take over if necessary. OPTIONAL: facilitation training OPTIONAL: Refer to Incident Responders as Facilitators (and Therapists) and the PagerDuty Incident Commander training for more ideas and discussion. Prerequisites There is no seniority or business-unit prerequisites to become an Incident Commander, it is a role open to anyone with the training and ability. Before you can be an Incident Commander, it is expected that you meet the following criteria: Excellent verbal and written communication skills. High-level knowledge of business infrastructure and functions. Excellent critical thinking, judgment, and decision-making. Flexibility and ability to listen to expert feedback, modifying plans as necessary. Participated in at least two incident responses. Gravitas, ability to take command, and willingness to kick people off a call to remove distractions, even if it's the CEO. Deep technical knowledge is not required! Incident Commanders do not require deep technical knowledge of our systems. Your job as Incident Commander is to coordinate the response, not make technical changes. Don’t think you can’t be an Incident Commander just because you’re not in the engineering department. Graduation Upon completion of training, add yourself to the Incident Commander roster.",
+  "content_hash": "d683df862f5eb5c94dca513d0cafaa20a0a5d7cf6f2a4e312b6e8318a4bc7a15",
+  "last_updated": "2026-02-27T11:16:09.811270Z"
+}

@@ -1,0 +1,7 @@
+FROM python:3.11-slim
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY rag/brain ./rag/brain
+RUN pip install --no-cache-dir fastapi uvicorn requests pymilvus huggingface-hub neo4j
+EXPOSE 8501
+CMD ["python", "-u", "rag/brain/webhook_consumer.py"]

@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  milvus:
+    image: milvusdb/milvus:v2.3.9
+    container_name: milvus
+    ports:
+      - "19531:19531"
+      - "19121:19121"
+    environment:
+      - ETCD_USE_EMBEDDED=true
+      - COMMON_SECURITY_TYPE=none
+      - TZ=UTC
+    volumes:
+      - milvus_data:/var/lib/milvus
+    restart: unless-stopped
+
+volumes:
+  milvus_data:

@@ -1,0 +1,9 @@
+{
+  "source": "counteractive",
+  "file": "playbooks/index.md",
+  "title": "index.md",
+  "chunk_id": 0,
+  "content": "Playbooks The following playbooks capture common investigation, remediation, and communication steps for particular types of incident. TODO: Create additional playbooks for highly likely or highly damaging incident types.",
+  "content_hash": "36f279a5956973c12f06955f5a21a13ab280cefefd8f9ca917837114761f26f0",
+  "last_updated": "2026-02-27T11:16:09.692324Z"
+}
