@@ -645,6 +645,24 @@ class WazuhClient:
             print(f"[WazuhClient] run_active_response error: {exc}")
             return {"error": str(exc)}
 
+    def test_log(self, log_event: str, log_format: str = "syslog") -> dict:
+        """Test a log against Wazuh decoders and rules using /logtest endpoint."""
+        if not self._ensure_token():
+            return {"error": "auth failed"}
+        try:
+            # Wazuh 4.x logtest endpoint
+            payload = {
+                "event": log_event,
+                "log_format": log_format,
+                "location": "rule-tester"
+            }
+            resp = requests.put(f"{self.manager_url}/logtest", headers={"Authorization": f"Bearer {self._token}"}, json=payload, verify=False, timeout=10)
+            resp.raise_for_status()
+            return resp.json().get("data", {})
+        except Exception as exc:
+            print(f"[WazuhClient] test_log error: {exc}")
+            return {"error": str(exc)}
+
 
 # ---------------------------------------------------------------------------
 # CLI quick-test
