@@ -1,0 +1,1 @@
+No NVD files found in any data directories: [WindowsPath('C:/Users/Bvmt2025/Desktop/tools/Soc Automated/rag/external/data'), WindowsPath('C:/Users/Bvmt2025/Desktop/tools/Soc Automated/rag/data')]
