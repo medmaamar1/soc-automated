@@ -1,164 +1,421 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+
+type TabKey = 'general' | 'ai' | 'integrations' | 'alerts';
 
 export default function SettingsPage() {
-  // Basic settings
-  const [backendUrl, setBackendUrl] = useState<string>(process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000');
-  const [alertThreshold, setAlertThreshold] = useState<number>(3);
-  const [theme, setTheme] = useState<'light' | 'dark'>(typeof window !== 'undefined' && window.localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
+  const [activeTab, setActiveTab] = useState<TabKey>('general');
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveSuccess, setSaveSuccess] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
 
-  // Notification preferences
-  const [notifyCritical, setNotifyCritical] = useState(true);
-  const [notifyIncident, setNotifyIncident] = useState(true);
-  const [notifyHealth, setNotifyHealth] = useState(false);
-  const [escalationMinutes, setEscalationMinutes] = useState(15);
+  // Settings State
+  const [backendUrl, setBackendUrl] = useState('http://localhost:8000');
+  const [orgName, setOrgName] = useState('SOC Automated Platform');
+  
+  // AI Settings
+  const [groqKey, setGroqKey] = useState('');
+  const [hfToken, setHfToken] = useState('');
+  const [aiModel, setAiModel] = useState('Qwen/Qwen2.5-7B-Instruct');
 
-  // RBAC
-  const [role, setRole] = useState<'admin' | 'analyst' | 'viewer'>('analyst');
-
-  // Integrations
+  // Integration Settings
+  const [wazuhUrl, setWazuhUrl] = useState('https://192.168.1.121:55000');
+  const [milvusUrl, setMilvusUrl] = useState('http://milvus:19530');
   const [slackWebhook, setSlackWebhook] = useState('');
-  const [threatIntel, setThreatIntel] = useState(false);
 
-  // Data retention
-  const [retentionDays, setRetentionDays] = useState(90);
-  const [anonymize, setAnonymize] = useState(false);
+  // Alert Settings
+  const [alertThreshold, setAlertThreshold] = useState(3);
+  const [escalationMins, setEscalationMins] = useState(15);
+  const [notifyCritical, setNotifyCritical] = useState(true);
 
-  // Branding
-  const [orgName, setOrgName] = useState('');
-  // const [logo, setLogo] = useState<File | null>(null); // Removed unused variable
-
-  // Theme handler
-  const handleThemeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setTheme(e.target.value as 'light' | 'dark');
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem('theme', e.target.value);
-      document.documentElement.setAttribute('data-theme', e.target.value);
+  // Load from local storage
+  useEffect(() => {
+    const loadStr = (key: string, setter: (val: string) => void, def: string) => {
+      const val = localStorage.getItem(key);
+      if (val !== null) setter(val);
+      else setter(def);
     }
+    const loadNum = (key: string, setter: (val: number) => void, def: number) => {
+      const val = localStorage.getItem(key);
+      if (val !== null) setter(Number(val));
+      else setter(def);
+    }
+    const loadBool = (key: string, setter: (val: boolean) => void, def: boolean) => {
+      const val = localStorage.getItem(key);
+      if (val !== null) setter(val === 'true');
+      else setter(def);
+    }
+
+    loadStr('soc_backendUrl', setBackendUrl, 'http://localhost:8000');
+    loadStr('soc_orgName', setOrgName, 'SOC Automated Platform');
+    loadStr('soc_groqKey', setGroqKey, '');
+    loadStr('soc_hfToken', setHfToken, '');
+    loadStr('soc_aiModel', setAiModel, 'Qwen/Qwen2.5-7B-Instruct');
+    loadStr('soc_wazuhUrl', setWazuhUrl, 'https://192.168.1.121:55000');
+    loadStr('soc_milvusUrl', setMilvusUrl, 'http://milvus:19530');
+    loadStr('soc_slackWebhook', setSlackWebhook, '');
+    loadNum('soc_alertThreshold', setAlertThreshold, 3);
+    loadNum('soc_escalationMins', setEscalationMins, 15);
+    loadBool('soc_notifyCritical', setNotifyCritical, true);
+    setIsLoaded(true);
+  }, []);
+
+  const handleSave = () => {
+    setIsSaving(true);
+    // Simulate API delay
+    setTimeout(() => {
+      localStorage.setItem('soc_backendUrl', backendUrl);
+      localStorage.setItem('soc_orgName', orgName);
+      localStorage.setItem('soc_groqKey', groqKey);
+      localStorage.setItem('soc_hfToken', hfToken);
+      localStorage.setItem('soc_aiModel', aiModel);
+      localStorage.setItem('soc_wazuhUrl', wazuhUrl);
+      localStorage.setItem('soc_milvusUrl', milvusUrl);
+      localStorage.setItem('soc_slackWebhook', slackWebhook);
+      localStorage.setItem('soc_alertThreshold', alertThreshold.toString());
+      localStorage.setItem('soc_escalationMins', escalationMins.toString());
+      localStorage.setItem('soc_notifyCritical', notifyCritical.toString());
+      
+      setIsSaving(false);
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    }, 800);
   };
 
+  const testConnection = (url: string, type: string) => {
+    alert(`Simulating connection test to ${type} at ${url}...\nResult: Connection Successful (Mock)`);
+  };
+
+  if (!isLoaded) return <div className="loading-screen">INITIALIZING SYSTEM...</div>;
+
   return (
-    <div className="settings-page">
-      <h1>Settings</h1>
-
-      {/* Basic Settings */}
-      <div className="settings-section">
-        <label htmlFor="backend-url">Backend API URL</label>
-        <input id="backend-url" type="text" value={backendUrl} onChange={e => setBackendUrl(e.target.value)} />
-        <small>Current: {process.env.NEXT_PUBLIC_BACKEND_URL}</small>
-      </div>
-      <div className="settings-section">
-        <label htmlFor="alert-threshold">Alert Severity Threshold</label>
-        <input id="alert-threshold" type="number" min={1} max={10} value={alertThreshold} onChange={e => setAlertThreshold(Number(e.target.value))} />
-        <small>Only show alerts with severity at or above this value.</small>
-      </div>
-      <div className="settings-section">
-        <label htmlFor="theme-select">Theme</label>
-        <select id="theme-select" value={theme} onChange={handleThemeChange}>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
+    <div className="soc-settings-container">
+      <div className="bg-glow"></div>
+      
+      <div className="settings-header">
+        <h1>SYSTEM_CONFIGURATION</h1>
+        <p>Manage core platform modules, AI integration, and active connections.</p>
       </div>
 
-      {/* Notification Preferences */}
-      <div className="settings-section">
-        <label>Notification Preferences</label>
-        <div className="checkbox-row">
-          <label><input type="checkbox" checked={notifyCritical} onChange={e => setNotifyCritical(e.target.checked)} /> Critical Alerts</label>
-          <label><input type="checkbox" checked={notifyIncident} onChange={e => setNotifyIncident(e.target.checked)} /> New Incidents</label>
-          <label><input type="checkbox" checked={notifyHealth} onChange={e => setNotifyHealth(e.target.checked)} /> System Health Issues</label>
+      <div className="settings-layout">
+        {/* Sidebar Navigation */}
+        <nav className="settings-sidebar">
+          <ul>
+            <li className={activeTab === 'general' ? 'active' : ''} onClick={() => setActiveTab('general')}>
+              <span className="icon">❖</span> Core Settings
+            </li>
+            <li className={activeTab === 'ai' ? 'active' : ''} onClick={() => setActiveTab('ai')}>
+              <span className="icon">✦</span> AI & Models
+            </li>
+            <li className={activeTab === 'integrations' ? 'active' : ''} onClick={() => setActiveTab('integrations')}>
+              <span className="icon">⚡</span> Integrations
+            </li>
+            <li className={activeTab === 'alerts' ? 'active' : ''} onClick={() => setActiveTab('alerts')}>
+              <span className="icon">⚠</span> Alert Rules
+            </li>
+          </ul>
+        </nav>
+
+        {/* Content Area */}
+        <div className="settings-content">
+          {activeTab === 'general' && (
+            <div className="panel slide-in">
+              <h2>CORE_SETTINGS</h2>
+              <div className="form-group">
+                <label>Organization Name</label>
+                <input type="text" value={orgName} onChange={e => setOrgName(e.target.value)} placeholder="Enter Organization ID" />
+              </div>
+              <div className="form-group">
+                <label>Backend API URL</label>
+                <div className="input-with-btn">
+                  <input type="text" value={backendUrl} onChange={e => setBackendUrl(e.target.value)} />
+                  <button className="btn-test" onClick={() => testConnection(backendUrl, 'Backend API')}>Test</button>
+                </div>
+                <small className="hint">Primary endpoint for backend services.</small>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'ai' && (
+            <div className="panel slide-in">
+              <h2>AI_AGENT_CONFIG</h2>
+              <div className="form-group">
+                <label>Groq API Key (Fast Inference)</label>
+                <input type="password" value={groqKey} onChange={e => setGroqKey(e.target.value)} placeholder="gsk_..." />
+                <small className="hint">Required for automated threat hunting agent.</small>
+              </div>
+              <div className="form-group">
+                <label>Hugging Face Access Token</label>
+                <input type="password" value={hfToken} onChange={e => setHfToken(e.target.value)} placeholder="hf_..." />
+              </div>
+              <div className="form-group">
+                <label>Active LLM Model</label>
+                <select value={aiModel} onChange={e => setAiModel(e.target.value)}>
+                  <option value="Qwen/Qwen2.5-7B-Instruct">Qwen2.5-7B-Instruct</option>
+                  <option value="meta-llama/Llama-3-8b-instruct">Llama-3-8B-Instruct</option>
+                  <option value="mistralai/Mistral-7B-Instruct-v0.2">Mistral-7B-Instruct</option>
+                </select>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'integrations' && (
+            <div className="panel slide-in">
+              <h2>MODULE_INTEGRATIONS</h2>
+              <div className="form-group">
+                <label>Wazuh Manager URL</label>
+                <div className="input-with-btn">
+                  <input type="text" value={wazuhUrl} onChange={e => setWazuhUrl(e.target.value)} />
+                  <button className="btn-test" onClick={() => testConnection(wazuhUrl, 'Wazuh Manager')}>Test</button>
+                </div>
+              </div>
+              <div className="form-group">
+                <label>Milvus Vector DB URL</label>
+                <div className="input-with-btn">
+                  <input type="text" value={milvusUrl} onChange={e => setMilvusUrl(e.target.value)} />
+                  <button className="btn-test" onClick={() => testConnection(milvusUrl, 'Milvus DB')}>Test</button>
+                </div>
+              </div>
+              <div className="form-group">
+                <label>Slack Webhook URL</label>
+                <div className="input-with-btn">
+                  <input type="password" value={slackWebhook} onChange={e => setSlackWebhook(e.target.value)} placeholder="https://hooks.slack.com/..." />
+                  <button className="btn-test" onClick={() => testConnection(slackWebhook, 'Slack Webhook')}>Ping</button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'alerts' && (
+            <div className="panel slide-in">
+              <h2>ALERT_THRESHOLDS</h2>
+              <div className="form-group">
+                <label>Severity Threshold (1-10)</label>
+                <input type="number" min="1" max="10" value={alertThreshold} onChange={e => setAlertThreshold(Number(e.target.value))} />
+                <small className="hint">Incidents below this level will be auto-archived.</small>
+              </div>
+              <div className="form-group">
+                <label>Escalation Timeout (minutes)</label>
+                <input type="number" min="1" max="120" value={escalationMins} onChange={e => setEscalationMins(Number(e.target.value))} />
+              </div>
+              <div className="form-group checkbox-group">
+                <label className="cyber-checkbox">
+                  <input type="checkbox" checked={notifyCritical} onChange={e => setNotifyCritical(e.target.checked)} />
+                  <span className="checkmark"></span>
+                  Push notifications for Critical Alerts
+                </label>
+              </div>
+            </div>
+          )}
         </div>
-        <label htmlFor="escalation-minutes">Escalate if not acknowledged in</label>
-        <input id="escalation-minutes" type="number" min={1} max={120} value={escalationMinutes} onChange={e => setEscalationMinutes(Number(e.target.value))} /> minutes
       </div>
 
-      {/* RBAC */}
-      <div className="settings-section">
-        <label htmlFor="role-select">Role</label>
-        <select id="role-select" value={role} onChange={e => setRole(e.target.value as 'admin' | 'analyst' | 'viewer')}>
-          <option value="admin">Admin</option>
-          <option value="analyst">Analyst</option>
-          <option value="viewer">Viewer</option>
-        </select>
-        <small>Controls access to dashboard modules and actions.</small>
-      </div>
-
-      {/* Integrations */}
-      <div className="settings-section">
-        <label>Integrations</label>
-        <label htmlFor="slack-webhook">Slack Webhook URL</label>
-        <input id="slack-webhook" type="text" value={slackWebhook} onChange={e => setSlackWebhook(e.target.value)} />
-        <label><input type="checkbox" checked={threatIntel} onChange={e => setThreatIntel(e.target.checked)} /> Enable Threat Intelligence Feeds</label>
-      </div>
-
-      {/* Data Retention & Privacy */}
-      <div className="settings-section">
-        <label htmlFor="retention-days">Data Retention (days)</label>
-        <input id="retention-days" type="number" min={1} max={3650} value={retentionDays} onChange={e => setRetentionDays(Number(e.target.value))} />
-        <label><input type="checkbox" checked={anonymize} onChange={e => setAnonymize(e.target.checked)} /> Anonymize sensitive data</label>
-      </div>
-
-      {/* Audit & Compliance */}
-      <div className="settings-section">
-        <label>Audit & Compliance</label>
-        <button className="btn-secondary" disabled>Download Audit Logs</button>
-        <button className="btn-secondary" disabled>Schedule Compliance Report</button>
-      </div>
-
-      {/* Branding */}
-      <div className="settings-section">
-        <label htmlFor="org-name">Organization Name</label>
-        <input id="org-name" type="text" value={orgName} onChange={e => setOrgName(e.target.value)} />
-        {/* Logo upload removed for now (unused variable) */}
-      </div>
-
-      {/* About */}
-      <div className="settings-section">
-        <label>About</label>
-        <div>
-          <b>SOC Automated Platform</b> <br />
-          Version: 1.0.0 <br />
-          Build: {process.env.NEXT_PUBLIC_BUILD_HASH || 'dev'} <br />
-          Backend: {process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000'}
-        </div>
+      {/* Floating Action Bar */}
+      <div className="action-bar">
+        {saveSuccess && <span className="success-msg">✓ CONFIGURATION SAVED TO STORAGE</span>}
+        <button className={`btn-save ${isSaving ? 'saving' : ''}`} onClick={handleSave} disabled={isSaving}>
+          {isSaving ? 'SYNCING...' : 'APPLY_CHANGES'}
+        </button>
       </div>
 
       <style jsx>{`
-        .settings-page {
-          max-width: 700px;
-          margin: 0 auto;
-          padding: 32px 16px;
+        .soc-settings-container {
+          min-height: 100vh;
+          background: #f8fafc;
+          color: #334155;
+          font-family: 'Inter', sans-serif;
+          padding: 40px;
         }
-        .settings-section {
-          margin-bottom: 28px;
+
+        .settings-header {
+          margin-bottom: 32px;
+          border-left: 4px solid #2563eb;
+          padding-left: 16px;
         }
-        label {
-          display: block;
-          font-weight: 500;
-          margin-bottom: 6px;
+
+        .settings-header h1 {
+          color: #0f172a;
+          font-size: 28px;
+          margin: 0 0 8px 0;
+          font-weight: 600;
         }
-        input[type="text"], input[type="number"], select {
-          width: 100%;
-          padding: 8px;
-          border-radius: 4px;
-          border: 1px solid #cbd5e1;
-          margin-bottom: 4px;
+
+        .settings-header p {
+          color: #64748b;
+          font-size: 15px;
         }
-        input[type="checkbox"] {
-          margin-right: 8px;
-        }
-        .checkbox-row {
+
+        .settings-layout {
           display: flex;
-          gap: 24px;
+          gap: 32px;
+          max-width: 1000px;
+        }
+
+        .settings-sidebar {
+          flex: 0 0 220px;
+        }
+
+        .settings-sidebar ul {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .settings-sidebar li {
+          padding: 12px 16px;
+          background: transparent;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          color: #475569;
+          font-weight: 500;
+          font-size: 14px;
+        }
+
+        .settings-sidebar li:hover {
+          background: #f1f5f9;
+          color: #0f172a;
+        }
+
+        .settings-sidebar li.active {
+          background: #eff6ff;
+          color: #2563eb;
+          font-weight: 600;
+        }
+
+        .settings-content {
+          flex: 1;
+        }
+
+        .panel {
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 8px;
+          padding: 32px;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .panel h2 {
+          color: #0f172a;
+          font-size: 18px;
+          margin-top: 0;
+          margin-bottom: 24px;
+          padding-bottom: 12px;
+          border-bottom: 1px solid #e2e8f0;
+          font-weight: 600;
+        }
+
+        .form-group {
+          margin-bottom: 24px;
+        }
+
+        .form-group label {
+          display: block;
+          color: #334155;
+          font-size: 14px;
+          font-weight: 500;
           margin-bottom: 8px;
         }
-        small {
-          color: #64748b;
+
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        select {
+          width: 100%;
+          background: #ffffff;
+          border: 1px solid #cbd5e1;
+          color: #0f172a;
+          padding: 10px 14px;
+          border-radius: 6px;
+          font-size: 14px;
+          transition: all 0.2s;
         }
-        button.btn-secondary {
-          margin-right: 12px;
-          margin-bottom: 4px;
+
+        input:focus, select:focus {
+          outline: none;
+          border-color: #2563eb;
+          box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+
+        .input-with-btn {
+          display: flex;
+          gap: 12px;
+        }
+
+        .btn-test {
+          background: #f1f5f9;
+          border: 1px solid #cbd5e1;
+          color: #475569;
+          padding: 0 16px;
+          border-radius: 6px;
+          cursor: pointer;
+          font-size: 14px;
+          font-weight: 500;
+          transition: all 0.2s;
+        }
+
+        .btn-test:hover {
+          background: #e2e8f0;
+          color: #0f172a;
+        }
+
+        .hint {
+          display: block;
+          color: #64748b;
+          font-size: 13px;
+          margin-top: 6px;
+        }
+
+        .cyber-checkbox {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          cursor: pointer;
+          color: #334155;
+          font-size: 14px;
+        }
+        
+        .action-bar {
+          margin-top: 32px;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          gap: 16px;
+          max-width: 1000px;
+        }
+
+        .success-msg {
+          color: #16a34a;
+          font-size: 14px;
+          font-weight: 500;
+        }
+
+        .btn-save {
+          background: #2563eb;
+          color: #ffffff;
+          border: none;
+          padding: 10px 24px;
+          border-radius: 6px;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.2s;
+        }
+
+        .btn-save:hover {
+          background: #1d4ed8;
+        }
+
+        .btn-save.saving {
+          background: #94a3b8;
+          cursor: not-allowed;
         }
       `}</style>
     </div>
